@@ -4,7 +4,7 @@ A Django web application for composing and sending SMS messages through an SMS g
 
 ## Member and Responsibilities
 
-**[Your Name]** – Django project setup, application logic, user interface, SMS provider integration, input validation, testing, documentation, and demonstration.
+**[Jeuel Briane D. Tioaquen]** – Django project setup, application logic, user interface, SMS provider integration, input validation, testing, documentation, and demonstration.
 
 ## Features
 
