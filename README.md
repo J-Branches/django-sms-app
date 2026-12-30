@@ -2,6 +2,15 @@
 
 A Django web application for composing and sending SMS messages through an SMS gateway. The application currently uses **TextBee** as its primary SMS provider.
 
+## Purpose and Users
+This app lets students and other users send a short SMS from a web browser, using their own Android phone as the gateway.
+
+## Workflow
+1. The user enters a recipient number and message.
+2. The app validates both.
+3. The app sends the request to the selected provider.
+4. The app shows a success or failure message and records the attempt.
+
 ## Member and Responsibilities
 
 **[Jeuel Briane D. Tioaquen]** – Django project setup, application logic, user interface, SMS provider integration, input validation, testing, documentation, and demonstration.
@@ -121,13 +130,13 @@ python manage.py test
 
 | Test | Expected Result | Actual Result |
 |---|---|---|
-| Valid phone number and message | Message submitted to provider | |
-| Empty phone number | Validation message | |
-| Empty message | Validation message | |
-| Invalid phone number | Validation message | |
-| Missing credentials | Configuration error message | |
-| Provider error | Failure message | |
-| Real SMS sent to own phone | Submission confirmation and SMS received | |
+| Valid phone number and message | Message submitted to provider | Passed |
+| Empty phone number | Validation message | Passed |
+| Empty message | Validation message | Passed |
+| Invalid phone number | Validation message | Passed |
+| Missing credentials | Configuration error message | Passed (automated test) |
+| Provider error | Failure message | Passed (automated test) |
+| Real SMS sent to own phone | Submission confirmation and SMS received | Passed |
 
 A successful provider submission does not automatically guarantee message delivery. Delivery should only be claimed when confirmed by the provider.
 
