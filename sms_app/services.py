@@ -1,4 +1,4 @@
-"""SMS providers. SMS_PROVIDER in .env selects console, semaphore or twilio."""
+"""SMS providers. SMS_PROVIDER in .env selects console, textbee, semaphore or twilio."""
 import json
 import logging
 import os
@@ -47,14 +47,29 @@ def _twilio(number, message):
     except (TwilioException, RequestException):
         raise SMSError("Could not reach Twilio. Check your internet connection.")
 
+def _textbee(number, message):
+    body = json.dumps({"recipients": [number], "message": message}).encode()
+    req = request.Request("https://api.textbee.dev/api/v1/gateway/send-sms", body, {
+        "x-api-key": _setting("TEXTBEE_API_KEY"),
+        "Content-Type": "application/json",
+        "User-Agent": "django-sms-app",
+    })
+    try:
+        with request.urlopen(req, timeout=15):
+            pass
+    except error.HTTPError as exc:
+        raise SMSError(f"textbee rejected the request (HTTP {exc.code}).")
+    except OSError:
+        raise SMSError("Could not reach textbee. Check your connection.")
+
 def send_sms(number, message):
     """Return (provider, status) or raise SMSError."""
     provider = os.getenv("SMS_PROVIDER", "console")
     if provider == "console":
         print(f"[SIMULATED SMS] {number}: {message}")
         return provider, "Simulated"
-    senders = {"semaphore": _semaphore, "twilio": _twilio}
+    senders = {"semaphore": _semaphore, "twilio": _twilio, "textbee": _textbee}
     if provider not in senders:
-        raise SMSError("SMS_PROVIDER must be console, semaphore or twilio.")
+        raise SMSError("SMS_PROVIDER must be console, textbee, semaphore or twilio.")
     senders[provider](number, message)
     return provider, "Submitted"
